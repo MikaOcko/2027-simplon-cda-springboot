@@ -7,11 +7,13 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 @AllArgsConstructor
@@ -45,6 +47,9 @@ public class User implements UserDetails {
     public String phone;
 
     @Column(nullable = false)
+    private String roles;
+
+    @Column(nullable = false)
     @JsonView(UserView.CreatedAt.class)
     public LocalDateTime createdAt;
 
@@ -58,7 +63,12 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        List<String> roles = Collections.singletonList(getRoles());
+        roles.forEach(r -> {
+            authorities.add(new SimpleGrantedAuthority(r));
+        });
+        return authorities;
     }
 
     @Override
@@ -68,6 +78,7 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
+
+        return true;
     }
 }
