@@ -66,7 +66,7 @@ public class DataLoaderConfig implements CommandLineRunner {
                     user.setEmail("admin@domedespuys.fr");
                 }
                 user.setRoles(role);
-                
+
                 user.setPassword(passwordEncoder.encode("123"));
                 //user.setPassword(passwordEncoder.encode(faker.internet().password(12, 20)));
 
