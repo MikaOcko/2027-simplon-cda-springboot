@@ -10,6 +10,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -19,13 +20,15 @@ import java.util.Date;
 @AllArgsConstructor
 public class UserServiceImpl implements IUserService, UserDetailsService {
     private UserRepository userRepository;
+    public BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public User create(UserPostDTO dto) {
         User user = new User();
 
         user.setEmail(dto.email);
-        user.setPassword(dto.password);
+        //user.setPassword(dto.password);
+        user.setPassword(passwordEncoder.encode(dto.password));
         user.setFirstname(dto.firstname);
         user.setLastname(dto.lastname);
         user.setCreatedAt(LocalDateTime.now());
