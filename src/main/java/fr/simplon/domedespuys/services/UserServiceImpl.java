@@ -7,6 +7,7 @@ import fr.simplon.domedespuys.entity.User;
 import fr.simplon.domedespuys.interfaces.IUserService;
 import fr.simplon.domedespuys.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -27,6 +28,7 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
         User user = new User();
 
         user.setEmail(dto.email);
+        user.setRoles("[\"ROLE_USER\"]");
         //user.setPassword(dto.password);
         user.setPassword(passwordEncoder.encode(dto.password));
         user.setFirstname(dto.firstname);
@@ -71,7 +73,14 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return null;
+    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
+        return userRepository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Java pas bien !"));
+
+//        return new org.springframework.security.core.userdetails.User(
+//                user.getEmail(),
+//                user.getPassword(),
+//                user.getAuthorities()
+//        );
     }
 }
