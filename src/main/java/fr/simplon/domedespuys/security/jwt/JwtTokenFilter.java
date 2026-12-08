@@ -1,5 +1,6 @@
 package fr.simplon.domedespuys.security.jwt;
 
+import fr.simplon.domedespuys.interfaces.IUserService;
 import fr.simplon.domedespuys.services.UserServiceImpl;
 
 import jakarta.servlet.FilterChain;
@@ -17,7 +18,7 @@ import java.io.IOException;
 @AllArgsConstructor
 public class JwtTokenFilter extends OncePerRequestFilter {
     private final JwtTokenUtil jwtTokenUtil;
-    private final UserServiceImpl userServiceImpl;
+    private final IUserService userDetailsService;
 
     @Override
     protected void doFilterInternal(
@@ -28,7 +29,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             String token = header.substring(7);
             if (jwtTokenUtil.validate(token)) {
                 String username = jwtTokenUtil.getUsername(token);
-                UserDetails user = userServiceImpl.loadUserByUsername(username);
+                UserDetails user = userDetailsService.loadUserByUsername(username);
                 var auth = new UsernamePasswordAuthenticationToken(user, null,
                         user.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(auth);
