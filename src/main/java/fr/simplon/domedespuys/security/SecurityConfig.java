@@ -1,8 +1,9 @@
 package fr.simplon.domedespuys.security;
 
+import fr.simplon.domedespuys.interfaces.IUserService;
 import fr.simplon.domedespuys.security.jwt.JwtTokenFilter;
 import fr.simplon.domedespuys.security.jwt.JwtTokenUtil;
-import fr.simplon.domedespuys.services.UserServiceImpl;
+
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,6 +14,7 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -31,23 +33,23 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @AllArgsConstructor
 public class SecurityConfig {
-    private final UserServiceImpl userServiceImpl;
+    private final IUserService userService;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenUtil jwtTokenUtil;
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(userServiceImpl);
+                new DaoAuthenticationProvider(userService);
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config) throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) {
         return config.getAuthenticationManager();
     }
 
@@ -58,20 +60,13 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/login", "/api/register").permitAll()
-                    .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
-                    .requestMatchers(HttpMethod.POST, "/api/user").permitAll()
-                    .requestMatchers(HttpMethod.PUT, "/api/user").authenticated()
-                    .requestMatchers("/api/address").authenticated()
-                    .requestMatchers("/api/brand").authenticated()
-                    .requestMatchers("/api/image").authenticated()
-                    .requestMatchers("/api/order").authenticated()
-                    .requestMatchers("/api/product").authenticated()
-                .requestMatchers(HttpMethod.DELETE, "/api/user").hasAuthority("ROLE_ADMIN")
-                    .anyRequest().authenticated())
+                        .requestMatchers("/swagger-ui/**","/v3/api-docs/**", "/error").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/user").permitAll()
+                        .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                .addFilterBefore(new JwtTokenFilter(jwtTokenUtil, userServiceImpl),
+                .addFilterBefore(new JwtTokenFilter(jwtTokenUtil, userService),
                         UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
