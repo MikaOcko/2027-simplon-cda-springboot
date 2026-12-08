@@ -11,6 +11,7 @@ import fr.simplon.domedespuys.repository.UserRepository;
 import fr.simplon.domedespuys.view.BrandView;
 import fr.simplon.domedespuys.view.UserView;
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,6 +53,12 @@ public class UserRestController {
     @JsonView(UserView.UserDetailView.class)
     private boolean deleteUser(@PathVariable String id){
         return userService.delete(id);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("@userVoter.canEdit(#id, authentication)")
+    public User update(@PathVariable String id, @RequestBody UserPutDTO dto) {
+        return userService.update(id, dto);
     }
 }
 
