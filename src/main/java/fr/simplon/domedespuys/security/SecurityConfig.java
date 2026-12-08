@@ -1,7 +1,9 @@
 package fr.simplon.domedespuys.security;
 
 import fr.simplon.domedespuys.services.UserServiceImpl;
+import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -17,22 +19,18 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
-@Component
+@Configuration
 @EnableWebSecurity
+@AllArgsConstructor
 public class SecurityConfig {
     private final UserServiceImpl userServiceImpl;
-    private final PasswordEncoderConfig passwordEncoder;
-
-    public SecurityConfig(UserServiceImpl userServiceImpl, PasswordEncoderConfig passwordEncoder) {
-        this.userServiceImpl = userServiceImpl;
-        this.passwordEncoder = passwordEncoder;
-    }
+    private final PasswordEncoder passwordEncoder;
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userServiceImpl);
-        provider.setPasswordEncoder((PasswordEncoder) passwordEncoder);
+        provider.setPasswordEncoder(passwordEncoder);
         return provider;
     }
 

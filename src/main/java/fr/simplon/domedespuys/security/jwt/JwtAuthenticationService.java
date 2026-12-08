@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 public class JwtAuthenticationService {
     private final AuthenticationManager authenticationManager;
     private final JwtTokenUtil jwtTokenUtil;
+
     public JwtTokenResponse authenticate(LoginDTO dto) {
         Authentication auth = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(dto.username(), dto.password()));
