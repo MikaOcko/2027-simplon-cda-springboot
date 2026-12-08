@@ -47,7 +47,7 @@ public class User implements UserDetails {
     public String phone;
 
     @Column(nullable = false)
-    private String roles;
+    private String roles = "ROLE_USER";
 
     @Column(nullable = false)
     @JsonView(UserView.CreatedAt.class)
