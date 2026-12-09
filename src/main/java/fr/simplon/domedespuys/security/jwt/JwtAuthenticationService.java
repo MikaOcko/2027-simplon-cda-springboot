@@ -18,6 +18,8 @@ public class JwtAuthenticationService {
         Authentication auth = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(dto.username(), dto.password()));
         User user = (User) auth.getPrincipal(); // l'objet UserDetails
-        return new JwtTokenResponse(jwtTokenUtil.generateAccessToken(user));
+
+        String token = jwtTokenUtil.generateAccessToken(user);
+        return new JwtTokenResponse(token);
     }
 }
