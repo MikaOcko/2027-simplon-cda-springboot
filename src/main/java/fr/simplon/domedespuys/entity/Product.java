@@ -1,6 +1,7 @@
 package fr.simplon.domedespuys.entity;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import fr.simplon.domedespuys.entity.interfaces.ISlugger;
 import fr.simplon.domedespuys.view.ProductView;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -15,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Data
 @Entity
-public class Product {
+public class Product implements ISlugger {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(ProductView.Id.class)
@@ -53,6 +54,11 @@ public class Product {
 
     @OneToMany(mappedBy = "product")
     private List<OrderProduct> productPurchases = new ArrayList<>();
+
+    @Override
+    public String getFields() {
+        return label;
+    }
 
     /*
     public void addImage(Image image) {
