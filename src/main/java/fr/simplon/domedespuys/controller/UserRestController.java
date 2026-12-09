@@ -44,10 +44,12 @@ public class UserRestController {
         return userService.getById(id);
     }
 
+    /*
     @PutMapping("/{id}")
     private User updateUser(@PathVariable String id, @RequestBody UserPutDTO dto){
         return userService.update(id, dto);
     }
+    */
 
     @DeleteMapping("/{id}")
     @JsonView(UserView.UserDetailView.class)
