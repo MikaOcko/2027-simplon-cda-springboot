@@ -24,7 +24,7 @@ public class OrderRestController {
     @GetMapping
     @JsonView(OrderView.OrderListView.class)
     private Page<Order> getOrders(
-            @PageableDefault(size = 20, sort = "label")
+            @PageableDefault(size = 20, sort = "number")
             Pageable pageable
     ){
 
