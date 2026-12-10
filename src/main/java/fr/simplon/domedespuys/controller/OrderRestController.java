@@ -8,6 +8,9 @@ import fr.simplon.domedespuys.interfaces.IOrderService;
 import fr.simplon.domedespuys.view.OrderView;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,8 +23,12 @@ public class OrderRestController {
 
     @GetMapping
     @JsonView(OrderView.OrderListView.class)
-    private List<Order> getOrders(){
-        return orderService.getCollection();
+    private Page<Order> getOrders(
+            @PageableDefault(size = 20, sort = "label")
+            Pageable pageable
+    ){
+
+        return orderService.getCollection(1,20);
     }
 
     /*
