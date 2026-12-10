@@ -8,6 +8,9 @@ import fr.simplon.domedespuys.view.BrandView;
 import fr.simplon.domedespuys.view.ExceptionView;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,8 +23,17 @@ public class BrandRestController {
 
     @GetMapping
     @JsonView(BrandView.BrandListView.class)
-    public List<Brand> getBrands(){
-        return brandService.getCollection();
+    public Page<Brand> getBrands(
+            @PageableDefault(size = 20, sort = "label")
+            Pageable pageable
+    ){
+        return brandService.getCollection(1, 20);
+        /*
+        return brandService.getCollection(
+                pageable.getPageNumber(),
+                pageable.getPageSize()
+        );
+        */
     }
 
     @GetMapping("/{id}")

@@ -5,6 +5,9 @@ import fr.simplon.domedespuys.entity.Brand;
 import fr.simplon.domedespuys.interfaces.IBrandService;
 import fr.simplon.domedespuys.repository.BrandRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,9 +19,18 @@ public class BrandServiceImpl implements IBrandService {
     private BrandRepository brandRepository;
     //private Slugger slugger;
 
+    /*
     @Override
     public List<Brand> getCollection() {
         return brandRepository.findAll();
+    }
+    */
+    @Override
+    public Page<Brand> getCollection(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        return brandRepository.findAll(pageable);
     }
 
     @Override
