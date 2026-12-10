@@ -1,15 +1,16 @@
 package fr.simplon.domedespuys.services;
 
-import fr.simplon.domedespuys.dto.BrandDTO;
 import fr.simplon.domedespuys.dto.ImageDTO;
 import fr.simplon.domedespuys.dto.ProductDTO;
-import fr.simplon.domedespuys.entity.Brand;
 import fr.simplon.domedespuys.entity.Product;
 import fr.simplon.domedespuys.interfaces.IBrandService;
 import fr.simplon.domedespuys.interfaces.IImageService;
 import fr.simplon.domedespuys.interfaces.IProductService;
 import fr.simplon.domedespuys.repository.ProductRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -24,8 +25,9 @@ public class ProductServiceImpl implements IProductService {
     private IImageService imageService;
 
     @Override
-    public List<Product> getCollection() {
-        return productRepository.findAll();
+    public Page<Product> getCollection(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return productRepository.findAll(pageable);
     }
 
     @Override

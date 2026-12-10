@@ -11,6 +11,9 @@ import fr.simplon.domedespuys.view.BrandView;
 import fr.simplon.domedespuys.view.ProductView;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,8 +27,12 @@ public class ProductRestController {
 
     @GetMapping
     @JsonView(ProductView.ProductListView.class)
-    private List<Product> getProducts(){
-        return productService.getCollection();
+    private Page<Product> getProducts(
+            @PageableDefault(size = 20, sort = "label")
+            Pageable pageable
+    ){
+
+        return productService.getCollection(1,20);
     }
 
     @PostMapping
