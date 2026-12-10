@@ -3,11 +3,15 @@ package fr.simplon.domedespuys.controller;
 import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.dto.Order.OrderPostDTO;
 import fr.simplon.domedespuys.dto.Order.OrderPutDTO;
+import fr.simplon.domedespuys.dto.records.PageResponse;
 import fr.simplon.domedespuys.entity.Order;
 import fr.simplon.domedespuys.interfaces.IOrderService;
 import fr.simplon.domedespuys.view.OrderView;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,8 +24,12 @@ public class OrderRestController {
 
     @GetMapping
     @JsonView(OrderView.OrderListView.class)
-    private List<Order> getOrders(){
-        return orderService.getCollection();
+    private PageResponse<Order> getOrders(
+            @PageableDefault(size = 20, sort = "number")
+            Pageable pageable
+    ){
+
+        return PageResponse.of(orderService.getCollection(pageable));
     }
 
     /*

@@ -1,15 +1,16 @@
 package fr.simplon.domedespuys.services;
 
-import fr.simplon.domedespuys.dto.BrandDTO;
 import fr.simplon.domedespuys.dto.ImageDTO;
 import fr.simplon.domedespuys.dto.ProductDTO;
-import fr.simplon.domedespuys.entity.Brand;
 import fr.simplon.domedespuys.entity.Product;
 import fr.simplon.domedespuys.interfaces.IBrandService;
 import fr.simplon.domedespuys.interfaces.IImageService;
 import fr.simplon.domedespuys.interfaces.IProductService;
 import fr.simplon.domedespuys.repository.ProductRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -24,8 +25,8 @@ public class ProductServiceImpl implements IProductService {
     private IImageService imageService;
 
     @Override
-    public List<Product> getCollection() {
-        return productRepository.findAll();
+    public Page<Product> getCollection(Pageable pageable) {
+        return productRepository.findAll(pageable);
     }
 
     @Override
@@ -35,7 +36,7 @@ public class ProductServiceImpl implements IProductService {
         product.setLabel(dto.label);
         product.setDescription(dto.description);
         product.setPrice(dto.price);
-        product.setSlug(dto.label.trim().toLowerCase());
+        //product.setSlug(dto.label.trim().toLowerCase());
         product.setCreatedAt(LocalDateTime.now());
         product.setBrand(brandService.getById(dto.brandId));
 
@@ -65,7 +66,7 @@ public class ProductServiceImpl implements IProductService {
             product.setLabel(dto.label);
             product.setDescription(dto.description);
             product.setPrice(dto.price);
-            product.setSlug(dto.label.trim().toLowerCase());
+            //product.setSlug(dto.label.trim().toLowerCase());
             product.setBrand(brandService.getById(dto.brandId));
 
             productRepository.saveAndFlush(product);

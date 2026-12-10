@@ -13,6 +13,9 @@ import fr.simplon.domedespuys.interfaces.IOrderService;
 import fr.simplon.domedespuys.interfaces.IUserService;
 import fr.simplon.domedespuys.repository.OrderRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,8 +33,8 @@ public class OrderServiceImpl implements IOrderService {
     private IOrderProductService orderProductService;
 
     @Override
-    public List<Order> getCollection() {
-        return orderRepository.findAll();
+    public Page<Order> getCollection(Pageable pageable) {
+        return orderRepository.findAll(pageable);
     }
 
     @Override
