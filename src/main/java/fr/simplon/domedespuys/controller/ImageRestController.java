@@ -17,9 +17,9 @@ import org.springframework.web.bind.annotation.*;
 public class ImageRestController {
     private final IImageService imageService;
 
-    @PostMapping
+    @PostMapping("/upload")
     @JsonView(ImageView.ImageListView.class)
-    public Image createImage(@Valid  @RequestBody ImageDTO dto, Product product) {
+    public Image createImage(@Valid @RequestBody ImageDTO dto, Product product) {
         return imageService.create(dto, product);
     }
 
