@@ -16,7 +16,9 @@ import java.util.Optional;
 @AllArgsConstructor
 public class ImageServiceImpl implements IImageService {
     private ImageRepository imageRepository;
-    public ProductRepository productRepository;
+    private ProductRepository productRepository;
+
+
 
     @Override
     public boolean delete(String id) {

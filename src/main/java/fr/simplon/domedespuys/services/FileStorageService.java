@@ -1,4 +1,4 @@
-package fr.simplon.domedespuys.service;
+package fr.simplon.domedespuys.services;
 
 import fr.simplon.domedespuys.exception.InvalidFileException;
 import lombok.Getter;
