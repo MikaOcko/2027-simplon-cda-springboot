@@ -25,8 +25,7 @@ public class ProductServiceImpl implements IProductService {
     private IImageService imageService;
 
     @Override
-    public Page<Product> getCollection(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
+    public Page<Product> getCollection(Pageable pageable) {
         return productRepository.findAll(pageable);
     }
 

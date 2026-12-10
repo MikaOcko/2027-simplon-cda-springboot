@@ -3,6 +3,7 @@ package fr.simplon.domedespuys.controller;
 import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.dto.BrandDTO;
 import fr.simplon.domedespuys.dto.ProductDTO;
+import fr.simplon.domedespuys.dto.records.PageResponse;
 import fr.simplon.domedespuys.entity.Brand;
 import fr.simplon.domedespuys.entity.Product;
 import fr.simplon.domedespuys.interfaces.IProductService;
@@ -27,12 +28,11 @@ public class ProductRestController {
 
     @GetMapping
     @JsonView(ProductView.ProductListView.class)
-    private Page<Product> getProducts(
+    private PageResponse<Product> getProducts(
             @PageableDefault(size = 20, sort = "label")
             Pageable pageable
     ){
-
-        return productService.getCollection(1,20);
+        return PageResponse.of(productService.getCollection(pageable));
     }
 
     @PostMapping

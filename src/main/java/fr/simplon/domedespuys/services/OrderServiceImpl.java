@@ -33,8 +33,7 @@ public class OrderServiceImpl implements IOrderService {
     private IOrderProductService orderProductService;
 
     @Override
-    public Page<Order> getCollection(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
+    public Page<Order> getCollection(Pageable pageable) {
         return orderRepository.findAll(pageable);
     }
 

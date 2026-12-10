@@ -3,6 +3,7 @@ package fr.simplon.domedespuys.controller;
 import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.dto.Order.OrderPostDTO;
 import fr.simplon.domedespuys.dto.Order.OrderPutDTO;
+import fr.simplon.domedespuys.dto.records.PageResponse;
 import fr.simplon.domedespuys.entity.Order;
 import fr.simplon.domedespuys.interfaces.IOrderService;
 import fr.simplon.domedespuys.view.OrderView;
@@ -23,12 +24,12 @@ public class OrderRestController {
 
     @GetMapping
     @JsonView(OrderView.OrderListView.class)
-    private Page<Order> getOrders(
+    private PageResponse<Order> getOrders(
             @PageableDefault(size = 20, sort = "number")
             Pageable pageable
     ){
 
-        return orderService.getCollection(1,20);
+        return PageResponse.of(orderService.getCollection(pageable));
     }
 
     /*

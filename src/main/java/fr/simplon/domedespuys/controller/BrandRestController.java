@@ -2,6 +2,7 @@ package fr.simplon.domedespuys.controller;
 
 import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.dto.BrandDTO;
+import fr.simplon.domedespuys.dto.records.PageResponse;
 import fr.simplon.domedespuys.entity.Brand;
 import fr.simplon.domedespuys.interfaces.IBrandService;
 import fr.simplon.domedespuys.view.BrandView;
@@ -23,11 +24,11 @@ public class BrandRestController {
 
     @GetMapping
     @JsonView(BrandView.BrandListView.class)
-    public Page<Brand> getBrands(
+    public PageResponse<Brand> getBrands(
             @PageableDefault(size = 20, sort = "label")
             Pageable pageable
     ){
-        return brandService.getCollection(1, 20);
+        return PageResponse.of(brandService.getCollection(pageable));
         /*
         return brandService.getCollection(
                 pageable.getPageNumber(),

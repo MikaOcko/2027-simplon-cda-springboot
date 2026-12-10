@@ -26,10 +26,7 @@ public class BrandServiceImpl implements IBrandService {
     }
     */
     @Override
-    public Page<Brand> getCollection(int page, int size) {
-
-        Pageable pageable = PageRequest.of(page, size);
-
+    public Page<Brand> getCollection(Pageable pageable) {
         return brandRepository.findAll(pageable);
     }
 
